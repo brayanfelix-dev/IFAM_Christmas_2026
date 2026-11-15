@@ -1,0 +1,927 @@
+
+/* =====================================
+   IFAM CHRISTMAS 2026
+   IDENTIDADE VISUAL
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --gold: #e7c879;
+    --gold-light: #f8e8b5;
+    --green: #17442f;
+    --green-light: #285d40;
+    --background: #050811;
+    --white: #f5f1e6;
+}
+
+/* =====================================
+   ESTRUTURA PRINCIPAL
+===================================== */
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--background);
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+#experience {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    background:
+        radial-gradient(
+            ellipse at center,
+            #111d29 0%,
+            #070d17 55%,
+            #02040a 100%
+        );
+}
+
+#scene {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+#scene canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* =====================================
+   APRESENTAÇÃO
+===================================== */
+
+.interface {
+    position: absolute;
+    z-index: 2;
+    top: 5%;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    pointer-events: none;
+}
+
+.subtitle {
+    color: #a6c9ae;
+    font-size: 10px;
+    letter-spacing: 5px;
+    margin-bottom: 12px;
+}
+
+h1 {
+    color: var(--gold-light);
+    font-size: clamp(23px, 5vw, 36px);
+    font-weight: 300;
+    letter-spacing: 2px;
+}
+
+.description {
+    margin-top: 10px;
+    color: #aab5c0;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+/* =====================================
+   ESCOLHA DAS TURMAS
+===================================== */
+
+#yearSelection[hidden],
+#letterPanel[hidden] {
+    display: none !important;
+}
+
+#yearSelection {
+    position: absolute;
+    z-index: 5;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(9, 23, 22, 0.55),
+            rgba(3, 7, 14, 0.91)
+        );
+
+    backdrop-filter: blur(8px);
+
+    animation: appear 1s ease forwards;
+}
+
+#yearSelection h2 {
+    color: var(--gold-light);
+    font-size: clamp(25px, 5vw, 38px);
+    font-weight: 300;
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.section-description {
+    color: #bdc6c5;
+    font-size: 14px;
+    text-align: center;
+    margin-bottom: 38px;
+}
+
+/* CARTÕES */
+
+.year-options {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 18px;
+    width: 100%;
+    max-width: 850px;
+}
+
+.year-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    width: 250px;
+    min-height: 220px;
+    padding: 28px 18px;
+
+    border: 1px solid rgba(231, 200, 121, 0.3);
+    border-radius: 18px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(30, 77, 51, 0.85),
+            rgba(8, 23, 19, 0.94)
+        );
+
+    color: var(--white);
+
+    cursor: pointer;
+
+    transition:
+        transform 0.35s ease,
+        border-color 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+.year-card:hover {
+    transform: translateY(-9px);
+
+    border-color: var(--gold);
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.4),
+        0 0 25px rgba(231, 200, 121, 0.12);
+}
+
+.year-card span {
+    color: var(--gold);
+    font-size: 43px;
+    font-weight: 200;
+    margin-bottom: 12px;
+}
+
+.year-card strong {
+    color: var(--gold-light);
+    font-size: 19px;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.year-card small {
+    color: #bdc9c1;
+    font-size: 12px;
+    text-align: center;
+}
+
+/* =====================================
+   CARTA NATALINA
+===================================== */
+
+#letterPanel {
+    position: absolute;
+    z-index: 6;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(2, 5, 10, 0.35);
+    backdrop-filter: blur(5px);
+
+    animation: appear 0.8s ease forwards;
+}
+
+
+
+@keyframes letterEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+
+
+.letter {
+    position: relative;
+    animation: letterEntrance 0.7s ease-out both;
+
+    width: 100%;
+    max-width: 490px;
+
+    padding: 45px 35px;
+
+    text-align: center;
+
+    border: 1px solid rgba(231, 200, 121, 0.65);
+    border-radius: 20px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #173d2c,
+            #091b17 75%
+        );
+
+    box-shadow:
+        0 20px 70px rgba(0, 0, 0, 0.5),
+        0 0 35px rgba(231, 200, 121, 0.08);
+}
+
+.letter-decoration {
+    display: block;
+    color: var(--gold);
+    font-size: 38px;
+    margin-bottom: 18px;
+}
+
+.letter h2 {
+    color: var(--gold-light);
+    font-size: 31px;
+    font-weight: 300;
+    margin: 22px 0;
+}
+
+#letterMessage {
+    color: #e0e9df;
+    font-size: 16px;
+    line-height: 1.9;
+    margin-bottom: 28px;
+}
+
+.letter-signature {
+    color: var(--gold);
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+/* BOTÃO DA CARTA */
+
+#backButton {
+    padding: 12px 25px;
+
+    border: 1px solid var(--gold);
+    border-radius: 30px;
+
+    background: transparent;
+    color: var(--gold-light);
+
+    font-size: 13px;
+
+    cursor: pointer;
+
+    transition: 0.3s ease;
+}
+
+#backButton:hover {
+    background: var(--gold);
+    color: #14231a;
+}
+
+
+
+/* =====================================
+   ANIMAÇÕES
+===================================== */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =====================================
+   RESPONSIVIDADE MOBILE
+===================================== */
+
+@media (max-width: 650px) {
+
+    .interface {
+        top: 5%;
+    }
+
+    .subtitle {
+        font-size: 9px;
+        letter-spacing: 3px;
+    }
+
+    #yearSelection {
+        padding: 20px 18px;
+    }
+
+    #yearSelection h2 {
+        font-size: 25px;
+    }
+
+    .section-description {
+        font-size: 12px;
+        margin-bottom: 25px;
+    }
+
+    .year-options {
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        max-width: 350px;
+    }
+
+    .year-card {
+        width: 100%;
+        min-height: 105px;
+        padding: 13px;
+    }
+
+    .year-card span {
+        font-size: 25px;
+        margin-bottom: 3px;
+    }
+
+    .year-card strong {
+        font-size: 15px;
+        margin-bottom: 4px;
+    }
+
+    .year-card small {
+        font-size: 11px;
+    }
+
+    .letter {
+        padding: 35px 23px;
+    }
+
+    .letter h2 {
+        font-size: 26px;
+    }
+
+    #letterMessage {
+        font-size: 14px;
+    }
+}
+
+
+#wallButton {
+    display: block;
+    width: 100%;
+    margin-top: 12px;
+    padding: 12px 20px;
+
+    border: 1px solid var(--gold);
+    border-radius: 30px;
+
+    background: transparent;
+    color: var(--gold-light);
+
+    font-size: 13px;
+    cursor: pointer;
+
+    transition: 0.3s ease;
+}
+
+#wallButton:hover {
+    background: var(--gold);
+    color: #14231a;
+}
+
+
+
+
+
+
+/* =====================================
+   MURAL DE MENSAGENS NATALINAS
+===================================== */
+
+#messageWall[hidden] {
+    display: none !important;
+}
+
+#messageWall {
+    position: absolute;
+    z-index: 7;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(2, 5, 10, 0.35);
+    backdrop-filter: blur(5px);
+
+    overflow-y: auto;
+}
+
+.wall-container {
+    width: 100%;
+    max-width: 540px;
+    max-height: 90%;
+    overflow-y: auto;
+
+    padding: 35px;
+    text-align: center;
+
+    border: 1px solid rgba(231, 200, 121, 0.65);
+    border-radius: 20px;
+
+    background: linear-gradient(145deg, #173d2c, #091b17 75%);
+
+    box-shadow: 0 20px 70px rgba(0, 0, 0, 0.5);
+
+    animation: letterEntrance 0.7s ease-out both;
+}
+
+.wall-container h2 {
+    color: var(--gold-light);
+    font-size: 30px;
+    font-weight: 300;
+    margin: 15px 0;
+}
+
+.wall-container h3 {
+    color: var(--gold-light);
+    font-size: 19px;
+    font-weight: 400;
+    margin-bottom: 20px;
+}
+
+.wall-container .section-description {
+    color: #d5dfd5;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+#messageForm {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    gap: 12px;
+}
+
+#messageForm label {
+    color: var(--gold-light);
+    font-size: 14px;
+}
+
+#messageForm input,
+#messageForm textarea {
+    width: 100%;
+    padding: 14px;
+    box-sizing: border-box;
+
+    border: 1px solid rgba(231, 200, 121, 0.35);
+    border-radius: 10px;
+
+    background: rgba(0, 0, 0, 0.2);
+    color: white;
+
+    font-family: inherit;
+    font-size: 14px;
+
+    outline: none;
+    resize: vertical;
+}
+
+#messageForm input:focus,
+#messageForm textarea:focus {
+    border-color: var(--gold);
+}
+
+#messageForm input::placeholder,
+#messageForm textarea::placeholder {
+    color: rgba(255, 255, 255, 0.45);
+}
+
+.character-counter {
+    color: #b9c5b9;
+    font-size: 12px;
+    text-align: right;
+}
+
+#sendMessageButton,
+#wallBackButton,
+#wallButton {
+    padding: 13px 20px;
+
+    border: 1px solid var(--gold);
+    border-radius: 30px;
+
+    background: transparent;
+    color: var(--gold-light);
+
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+#wallButton {
+    display: block;
+    width: 100%;
+    margin-top: 12px;
+}
+
+#sendMessageButton:hover,
+#wallBackButton:hover,
+#wallButton:hover {
+    background: var(--gold);
+    color: #14231a;
+}
+
+#wallBackButton {
+    margin-top: 25px;
+}
+
+.wall-divider {
+    height: 1px;
+    width: 100%;
+    background: rgba(231, 200, 121, 0.3);
+    margin: 30px 0;
+}
+
+#messagesList {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.empty-wall {
+    color: #b9c5b9;
+    font-size: 14px;
+    line-height: 1.7;
+    padding: 15px;
+}
+
+@media (max-width: 600px) {
+    .wall-container {
+        padding: 25px 20px;
+        max-height: 92%;
+    }
+
+    .wall-container h2 {
+        font-size: 25px;
+    }
+}
+
+
+
+/* CARTÃO DE MENSAGEM */
+
+.message-card {
+    padding: 18px;
+    text-align: left;
+
+    border: 1px solid rgba(231, 200, 121, 0.35);
+    border-radius: 12px;
+
+    background: rgba(0, 0, 0, 0.18);
+}
+
+.message-card strong {
+    color: var(--gold-light);
+    font-size: 15px;
+}
+
+.message-card p {
+    color: #e0e9df;
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 10px 0;
+    overflow-wrap: anywhere;
+}
+
+.message-card small {
+    color: #c5ad72;
+    font-size: 11px;
+}
+
+
+
+
+/* ==========================================
+   EXPERIÊNCIA FOTOGRÁFICA
+========================================== */
+
+#photoPanel[hidden] {
+    display: none !important;
+}
+
+#photoPanel {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(2, 5, 10, 0.72);
+    backdrop-filter: blur(8px);
+}
+
+.photo-container {
+    width: 100%;
+    max-width: 520px;
+    padding: 25px;
+    text-align: center;
+    color: #fff;
+    background: rgba(4, 20, 15, 0.94);
+    border: 1px solid #c9a44c;
+    border-radius: 18px;
+    box-shadow: 0 0 35px rgba(201, 164, 76, 0.2);
+}
+
+.photo-container h2 {
+    color: #e5c675;
+    margin-bottom: 8px;
+}
+
+.photo-container p {
+    color: #ddd;
+}
+
+.camera-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    margin: 20px auto;
+    overflow: hidden;
+    border: 4px solid #c9a44c;
+    border-radius: 14px;
+    background: #050811;
+    box-shadow: 0 0 20px rgba(201, 164, 76, 0.25);
+}
+
+.camera-frame video,
+.camera-frame canvas {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.camera-frame video {
+    transform: scaleX(-1);
+}
+
+.photo-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.photo-buttons button,
+#photoButton {
+    padding: 12px 18px;
+    color: #fff;
+    background: #17613d;
+    border: 1px solid #c9a44c;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.photo-buttons button:hover,
+#photoButton:hover {
+    background: #247c50;
+}
+
+@media (max-width: 480px) {
+    .photo-container {
+        padding: 16px;
+    }
+
+    .photo-buttons button {
+        flex: 1 1 40%;
+    }
+}
+
+
+
+
+
+/* =====================================
+   BOTÃO DE CRÉDITOS
+===================================== */
+
+.credits-button {
+    position: relative;
+    display: block;
+    margin: 18px auto 14px;
+    padding: 15px 25px 5px;
+
+    background: transparent;
+    border: none;
+    color: #f1d47d;
+
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 4px;
+
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+/* Linha verde neon */
+
+.credits-button::before {
+    content: "";
+    position: absolute;
+
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 75px;
+    height: 2px;
+
+    background: #39ff88;
+    border-radius: 10px;
+
+    box-shadow:
+        0 0 5px #39ff88,
+        0 0 12px #39ff88,
+        0 0 22px #39ff88;
+}
+
+/* Efeito ao passar o mouse */
+
+.credits-button:hover {
+    color: #fff0b0;
+    text-shadow: 0 0 8px #f1d47d;
+}
+
+.credits-button:hover::before {
+    width: 110px;
+    box-shadow:
+        0 0 8px #39ff88,
+        0 0 18px #39ff88,
+        0 0 30px #39ff88;
+}
+
+
+
+
+/* =====================================
+   JANELA DE CRÉDITOS
+===================================== */
+
+.credits-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.78);
+    backdrop-filter: blur(8px);
+}
+
+.credits-modal[hidden] {
+    display: none;
+}
+
+.credits-content {
+    position: relative;
+    width: 100%;
+    max-width: 380px;
+
+    padding: 38px 25px;
+    text-align: center;
+
+    background: linear-gradient(
+        145deg,
+        #10251d,
+        #07130f
+    );
+
+    border: 1px solid rgba(57, 255, 136, 0.45);
+    border-radius: 16px;
+
+    box-shadow:
+        0 0 15px rgba(57, 255, 136, 0.12),
+        0 0 35px rgba(0, 0, 0, 0.6);
+}
+
+.close-credits {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+
+    background: transparent;
+    border: none;
+
+    color: #d9c17b;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.credits-subtitle {
+    color: #a9c5b1;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.credits-content h2 {
+    margin: 15px 0;
+    color: #f1d47d;
+    font-size: 25px;
+    letter-spacing: 3px;
+}
+
+.credits-line {
+    width: 85px;
+    height: 2px;
+    margin: 0 auto 25px;
+
+    background: #39ff88;
+    box-shadow:
+        0 0 6px #39ff88,
+        0 0 15px #39ff88;
+}
+
+.credits-label {
+    color: #d7c17e;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.credits-content h3 {
+    margin: 12px 0;
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 500;
+}
+
+.credits-content p {
+    color: #bdc9c1;
+    font-size: 12px;
+}
+
+.credits-footer {
+    margin-top: 25px;
+    padding-top: 15px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+
+    color: #8fa99a;
+    font-size: 11px;
+    font-style: italic;
+}

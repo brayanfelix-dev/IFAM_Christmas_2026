@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#050811">
+
+    <title>Administração | IFAM Christmas Experience</title>
+
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+    <main class="admin-container">
+
+        <header class="admin-header">
+            <p>IFAM • NATAL 2026</p>
+            <h1>Painel Administrativo</h1>
+            <span>Gerenciamento do mural de mensagens</span>
+        </header>
+
+        <section id="loginPanel" class="panel">
+            <h2>Acesso administrativo</h2>
+
+            <form id="loginForm">
+                <label for="email">E-mail</label>
+                <input type="email" id="email" required>
+
+                <label for="password">Senha</label>
+                <input type="password" id="password" required>
+
+                <button type="submit">Entrar</button>
+            </form>
+
+            <p id="loginError"></p>
+        </section>
+
+        <section id="dashboard" class="panel" hidden>
+            <div class="dashboard-header">
+                <h2>Moderação de mensagens</h2>
+                <button id="logoutButton">Sair</button>
+            </div>
+
+            <div id="pendingMessages">
+                <p>Carregando mensagens...</p>
+            </div>
+        </section>
+
+    </main>
+
+    <script type="module" src="admin.js"></script>
+</body>
+</html>
