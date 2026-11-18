@@ -36,18 +36,51 @@
             <p id="loginError"></p>
         </section>
 
-        <section id="dashboard" class="panel" hidden>
-            <div class="dashboard-header">
-                <h2>Moderação de mensagens</h2>
-                <button id="logoutButton">Sair</button>
-            </div>
+        
 
-            <div id="pendingMessages">
-                <p>Carregando mensagens...</p>
-            </div>
-        </section>
+<section id="dashboard" class="panel" hidden>
 
-    </main>
+    <!-- PERFIL DO ADMINISTRADOR -->
+    <header class="profile-header">
+
+        <div class="profile-avatar">
+            <span>AD</span>
+        </div>
+
+        <div class="profile-info">
+            <h2>Administrador</h2>
+            <p>IFAM Christmas Experience 2026</p>
+        </div>
+
+        <button id="logoutButton">Sair</button>
+
+    </header>
+
+    <!-- PAINEL DE MENSAGENS -->
+    <div class="dashboard-title">
+        <h2>Painel de mensagens</h2>
+        <p>Gerencie as mensagens da comunidade.</p>
+    </div>
+
+    <!-- MENSAGENS PENDENTES -->
+    <section class="admin-section">
+        <h3>Mensagens pendentes</h3>
+
+        <div id="pendingMessages">
+            <p>Carregando mensagens...</p>
+        </div>
+    </section>
+
+    <!-- MENSAGENS PUBLICADAS -->
+    <section class="admin-section">
+        <h3>Mensagens publicadas</h3>
+
+        <div id="approvedMessages">
+            <p>Carregando mensagens...</p>
+        </div>
+    </section>
+
+</section>
 
     <script type="module" src="admin.js"></script>
 </body>

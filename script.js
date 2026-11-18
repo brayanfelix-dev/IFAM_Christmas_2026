@@ -15,6 +15,17 @@ import {
     onSnapshot
 } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
 
+import {
+    getAuth,
+    signInWithEmailAndPassword,
+    onAuthStateChanged,
+    signOut
+} from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
+
+
+
+
+
 
 
 // =====================================
@@ -34,6 +45,48 @@ const firebaseApp = initializeApp(firebaseConfig);
 const db = getFirestore(firebaseApp);
 
 
+
+// ==========================================
+// AUTENTICAÇÃO DAS TURMAS
+// ==========================================
+
+const auth = getAuth(firebaseApp);
+
+let currentYear = null;
+let selectedYear = null;
+let messagesListener = null;
+
+
+// ==========================================
+// RESTAURAR SESSÃO DA TURMA
+// ==========================================
+
+onAuthStateChanged(auth, (user) => {
+
+    console.log("VERIFICAÇÃO DA SESSÃO:", {
+    email: user?.email ?? "SEM USUÁRIO",
+    uid: user?.uid ?? "SEM UID"
+});
+
+    if (!user) {
+        currentYear = null;
+        return;
+    }
+
+    if (user.uid === "HF3ty0ioBhgMliQfrCBlXgqcMrX2") {
+        currentYear = 1;
+    } else if (user.uid === "TvF0cry0WmfKM1rIzfHNNiWmsU62") {
+        currentYear = 2;
+    } else if (user.uid === "5FAGlbnuysaYwDC1QOOUUEIcrwg1") {
+        currentYear = 3;
+    } else {
+        currentYear = null;
+        return;
+    }
+
+    startMessagesListener(currentYear);
+
+});
 
 
 
@@ -491,6 +544,210 @@ createGift(-0.25, 0.75, "#d5a83e", 0.55);
 createGift(0.65, 0.45, "#276d48", 0.68);
 createGift(1.05, -0.25, "#b52f48", 0.48);
 
+
+
+
+
+
+
+
+
+
+
+
+// =====================================
+// PINGUIM NATALINO 3D
+// =====================================
+
+const penguin = new THREE.Group();
+
+const blackMaterial = new THREE.MeshStandardMaterial({
+    color: "#171c24",
+    roughness: 0.8
+});
+
+const whiteMaterial = new THREE.MeshStandardMaterial({
+    color: "#f7f5ed",
+    roughness: 0.8
+});
+
+const redMaterial = new THREE.MeshStandardMaterial({
+    color: "#d83240",
+    roughness: 0.5
+});
+
+const greenMaterial = new THREE.MeshStandardMaterial({
+    color: "#247849",
+    roughness: 0.5
+});
+
+const orangeMaterial = new THREE.MeshStandardMaterial({
+    color: "#f49b32",
+    roughness: 0.5
+});
+
+// Corpo
+const penguinBody = new THREE.Mesh(
+    new THREE.SphereGeometry(0.48, 32, 32),
+    blackMaterial
+);
+
+penguinBody.scale.set(0.85, 1.15, 0.75);
+penguinBody.position.y = 0.55;
+penguin.add(penguinBody);
+
+// Barriga branca
+const penguinBelly = new THREE.Mesh(
+    new THREE.SphereGeometry(0.38, 32, 32),
+    whiteMaterial
+);
+
+penguinBelly.scale.set(0.85, 1.05, 0.35);
+penguinBelly.position.set(0, 0.53, 0.27);
+penguin.add(penguinBelly);
+
+// Cabeça
+const penguinHead = new THREE.Mesh(
+    new THREE.SphereGeometry(0.35, 32, 32),
+    blackMaterial
+);
+
+penguinHead.position.set(0, 1.13, 0.03);
+penguin.add(penguinHead);
+
+// Olhos
+for (const side of [-1, 1]) {
+
+    const eye = new THREE.Mesh(
+        new THREE.SphereGeometry(0.075, 20, 20),
+        whiteMaterial
+    );
+
+    eye.position.set(side * 0.13, 1.17, 0.33);
+    penguin.add(eye);
+
+    const pupil = new THREE.Mesh(
+        new THREE.SphereGeometry(0.035, 16, 16),
+        blackMaterial
+    );
+
+    pupil.position.set(side * 0.13, 1.17, 0.39);
+    penguin.add(pupil);
+}
+
+// Bico
+const beak = new THREE.Mesh(
+    new THREE.ConeGeometry(0.105, 0.18, 5),
+    orangeMaterial
+);
+
+beak.rotation.x = Math.PI / 2;
+beak.position.set(0, 0.98, 0.43);
+penguin.add(beak);
+
+// Asas
+for (const side of [-1, 1]) {
+
+    const wing = new THREE.Mesh(
+        new THREE.SphereGeometry(0.2, 20, 20),
+        blackMaterial
+    );
+
+    wing.scale.set(0.65, 1.5, 0.65);
+    wing.position.set(side * 0.39, 0.55, 0);
+    wing.rotation.z = side * -0.25;
+
+    penguin.add(wing);
+}
+
+// Pés
+for (const side of [-1, 1]) {
+
+    const foot = new THREE.Mesh(
+        new THREE.SphereGeometry(0.15, 20, 20),
+        orangeMaterial
+    );
+
+    foot.scale.set(1.2, 0.35, 1.5);
+    foot.position.set(side * 0.17, 0.07, 0.13);
+
+    penguin.add(foot);
+}
+
+// Cachecol
+const scarf = new THREE.Mesh(
+    new THREE.TorusGeometry(0.29, 0.075, 12, 40),
+    redMaterial
+);
+
+scarf.rotation.x = Math.PI / 2;
+scarf.position.y = 0.85;
+penguin.add(scarf);
+
+// Parte pendurada do cachecol
+const scarfTail = new THREE.Mesh(
+    new THREE.BoxGeometry(0.13, 0.35, 0.09),
+    redMaterial
+);
+
+scarfTail.position.set(0.17, 0.65, 0.31);
+scarfTail.rotation.z = -0.2;
+penguin.add(scarfTail);
+
+// Gorro verde
+const santaHat = new THREE.Mesh(
+    new THREE.ConeGeometry(0.25, 0.48, 32),
+    greenMaterial
+);
+
+santaHat.position.set(0, 1.48, 0);
+santaHat.rotation.z = -0.15;
+penguin.add(santaHat);
+
+// Borda branca do gorro
+const hatRim = new THREE.Mesh(
+    new THREE.TorusGeometry(0.23, 0.055, 12, 32),
+    whiteMaterial
+);
+
+hatRim.rotation.x = Math.PI / 2;
+hatRim.position.y = 1.27;
+penguin.add(hatRim);
+
+// Pompom
+const pompom = new THREE.Mesh(
+    new THREE.SphereGeometry(0.085, 20, 20),
+    whiteMaterial
+);
+
+pompom.position.set(-0.07, 1.72, 0);
+penguin.add(pompom);
+
+// Posicionamento na neve
+penguin.position.set(1.48, 0, 1.18);
+
+scene.add(penguin);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 // =====================================
 // CHÃO NEVADO
 // =====================================
@@ -647,6 +904,33 @@ function animate() {
     const elapsed = clock.getElapsedTime();
 
 
+
+
+
+
+    // Animação suave do pinguim
+if (elapsed > 3) {
+
+    const penguinEntrance = THREE.MathUtils.smoothstep(
+        elapsed,
+        3,
+        5
+    );
+
+    penguin.position.y =
+        penguinEntrance * 0.04 +
+        Math.sin(elapsed * 2) * 0.035;
+
+    penguin.rotation.y =
+        Math.sin(elapsed * 1.2) * 0.12;
+
+    penguin.rotation.z =
+        Math.sin(elapsed * 1.8) * 0.035;
+
+    penguin.scale.setScalar(penguinEntrance);
+}
+
+
 // =====================================
 // FORMAÇÃO DA ILHA DE NEVE
 // =====================================
@@ -712,7 +996,7 @@ if (
     yearSelection.hidden &&
     letterPanel.hidden &&
     messageWall.hidden &&
-    photoPanel.hidden
+    accessPanel.hidden
 ) {
     yearSelection.hidden = false;
 }
@@ -735,6 +1019,20 @@ if (
         7,
         10
     );
+
+
+
+    // =====================================
+// ANIMAÇÃO DE CORES DA FITA
+// =====================================
+
+const rainbowHue = (elapsed * 0.22) % 1;
+
+ribbonMaterial.color.setHSL(
+    rainbowHue,
+    0.95,
+    0.58
+);
 
     // Presentes aparecem depois da fita
     const giftProgress = THREE.MathUtils.smoothstep(
@@ -852,6 +1150,16 @@ animate();
 // ==========================================
 
 const yearSelection = document.getElementById("yearSelection");
+
+
+const accessPanel = document.getElementById("accessPanel");
+const accessTitle = document.getElementById("accessTitle");
+const accessForm = document.getElementById("accessForm");
+const accessCode = document.getElementById("accessCode");
+const accessError = document.getElementById("accessError");
+const accessBackButton = document.getElementById("accessBackButton");
+
+
 const letterPanel = document.getElementById("letterPanel");
 
 const letterTitle = document.getElementById("letterTitle");
@@ -933,30 +1241,116 @@ function openLetter(year) {
     letterPanel.hidden = false;
 }
 
+
 // ==========================================
 // EVENTOS DOS CARTÕES
 // ==========================================
 
 yearCards.forEach(card => {
-
     card.addEventListener("click", () => {
+        console.log("CLIQUE NA TURMA DETECTADO");
 
-        const year = Number(card.dataset.year);
+        selectedYear = Number(card.dataset.year);
 
-        openLetter(year);
+        yearSelection.hidden = true;
+        accessPanel.hidden = false;
 
+        console.log("Painel de acesso:", accessPanel.hidden);
     });
+});
+
+// ==========================================
+// LOGIN DA TURMA
+// ==========================================
+
+accessForm.addEventListener("submit", async (event) => {
+
+    event.preventDefault();
+
+    const code = accessCode.value.trim();
+
+    if (!selectedYear || !code) {
+        accessError.textContent = "Informe o código de acesso.";
+        return;
+    }
+
+    try {
+
+        accessError.textContent = "Verificando acesso...";
+
+        await signOut(auth);
+
+        const email = `turma${selectedYear}@ifam.local`;
+
+        await signInWithEmailAndPassword(auth, email, code);
+
+        currentYear = selectedYear;
+
+        accessError.textContent = "";
+
+        accessPanel.hidden = true;
+
+        // Carrega somente as mensagens da turma autenticada.
+        startMessagesListener(currentYear);
+
+        accessPanel.hidden = true;
+        openLetter(currentYear);
+
+    } catch (error) {
+
+        console.error("Erro no acesso:", error);
+
+        accessError.textContent =
+            "Código incorreto. Confira o código da sua turma.";
+
+    }
 
 });
+
+
+
+// ==========================================
+// VOLTAR DA TELA DE ACESSO
+// ==========================================
+
+accessBackButton.addEventListener("click", () => {
+
+    accessPanel.removeAttribute("style");
+
+    accessPanel.hidden = true;
+    yearSelection.hidden = false;
+
+    accessCode.value = "";
+    accessError.textContent = "";
+
+    selectedYear = null;
+
+});
+
 
 // ==========================================
 // VOLTAR À SELEÇÃO
 // ==========================================
 
-backButton.addEventListener("click", () => {
+backButton.addEventListener("click", async () => {
 
-    letterPanel.hidden = true;
-    yearSelection.hidden = false;
+    try {
+        await signOut(auth);
+
+        currentYear = null;
+        selectedYear = null;
+
+        letterPanel.hidden = true;
+        yearSelection.hidden = false;
+
+        if (messagesListener) {
+            messagesListener();
+            messagesListener = null;
+        }
+
+    } catch (error) {
+        console.error("Erro ao sair da turma:", error);
+    }
 
 });
 
@@ -1015,242 +1409,117 @@ const messageForm = document.getElementById("messageForm");
 const nicknameInput = document.getElementById("nickname");
 const messagesList = document.getElementById("messagesList");
 
+    
 // ==========================================
-// CARREGAR MENSAGENS APROVADAS
+// CARREGAR MENSAGENS DA TURMA AUTENTICADA
 // ==========================================
 
-const approvedMessagesQuery = query(
-    collection(db, "messages"),
-    where("status", "==", "approved")
-);
+function startMessagesListener(year) {
 
-onSnapshot(approvedMessagesQuery, (snapshot) => {
-    messagesList.innerHTML = "";
-
-    if (snapshot.empty) {
-        messagesList.innerHTML =
-            '<p class="empty-wall">Ainda não há mensagens aprovadas.</p>';
-        return;
+    // Encerra a consulta anterior, se existir.
+    if (messagesListener) {
+        messagesListener();
+        messagesListener = null;
     }
 
-    snapshot.forEach((documentSnapshot) => {
-        const data = documentSnapshot.data();
-
-        const messageCard = document.createElement("div");
-        messageCard.classList.add("message-card");
-
-        const author = document.createElement("strong");
-        author.textContent = data.nickname;
-
-        const content = document.createElement("p");
-        content.textContent = data.message;
-
-        const status = document.createElement("small");
-        status.textContent = "Mensagem publicada";
-
-        messageCard.appendChild(author);
-        messageCard.appendChild(content);
-        messageCard.appendChild(status);
-
-        messagesList.appendChild(messageCard);
-    });
-
-}, (error) => {
-    console.error("Erro ao carregar mensagens:", error);
-});
-
-// ==========================================
-// ENVIAR MENSAGEM PARA O FIRESTORE
-// ==========================================
-
-messageForm.addEventListener("submit", async (event) => {
-    event.preventDefault();
-
-    const nickname = nicknameInput.value.trim();
-    const message = messageText.value.trim();
-
-    if (!nickname || !message) {
-        alert("Preencha seu apelido e sua mensagem.");
-        return;
-    }
-
-    try {
-        await addDoc(collection(db, "messages"), {
-            nickname: nickname,
-            message: message,
-            status: "pending"
-        });
-
-        messageForm.reset();
-        characterCounter.textContent = "Até 300 caracteres.";
-
-        alert("Mensagem recebida! Ela será exibida após a aprovação.");
-
-    } catch (error) {
-        console.error("Erro ao enviar mensagem:", error);
-        alert("Não foi possível enviar sua mensagem. Tente novamente.");
-    }
-});
-
-
-
-// ==========================================
-// EXPERIÊNCIA FOTOGRÁFICA
-// ==========================================
-
-const photoPanel = document.getElementById("photoPanel");
-const photoButton = document.getElementById("photoButton");
-const photoBackButton = document.getElementById("photoBackButton");
-
-const cameraVideo = document.getElementById("cameraVideo");
-const photoCanvas = document.getElementById("photoCanvas");
-
-const captureButton = document.getElementById("captureButton");
-const retakeButton = document.getElementById("retakeButton");
-const downloadButton = document.getElementById("downloadButton");
-
-const cameraStatus = document.getElementById("cameraStatus");
-
-let cameraStream = null;
-let capturedPhoto = false;
-
-
-// Abrir experiência fotográfica
-photoButton.addEventListener("click", async () => {
-
-    letterPanel.hidden = true;
-    photoPanel.hidden = false;
-
-    captureButton.hidden = false;
-    retakeButton.hidden = true;
-    downloadButton.hidden = true;
-
-    cameraStatus.textContent = "Solicitando acesso à câmera...";
-
-    try {
-
-        cameraStream = await navigator.mediaDevices.getUserMedia({
-            video: {
-                facingMode: "user"
-            },
-            audio: false
-        });
-
-        cameraVideo.srcObject = cameraStream;
-
-        cameraStatus.textContent = "Câmera pronta!";
-
-    } catch (error) {
-
-        console.error("Erro ao acessar câmera:", error);
-
-        cameraStatus.textContent =
-            "Não foi possível acessar a câmera. Verifique a permissão do navegador.";
-
-    }
-
-});
-
-// Tirar fotografia
-captureButton.addEventListener("click", () => {
-
-    if (!cameraStream) return;
-
-    const context = photoCanvas.getContext("2d");
-
-    photoCanvas.width = cameraVideo.videoWidth;
-    photoCanvas.height = cameraVideo.videoHeight;
-
-    // Espelhar a imagem para combinar com a prévia
-    context.translate(photoCanvas.width, 0);
-    context.scale(-1, 1);
-
-    context.drawImage(
-        cameraVideo,
-        0,
-        0,
-        photoCanvas.width,
-        photoCanvas.height
+    const approvedMessagesQuery = query(
+        collection(db, "messages"),
+        where("status", "==", "approved"),
+        where("turma", "==", year)
     );
 
-    cameraVideo.hidden = true;
-    photoCanvas.hidden = false;
+    messagesListener = onSnapshot(approvedMessagesQuery, (snapshot) => {
 
-    capturedPhoto = true;
+        messagesList.innerHTML = "";
 
-    captureButton.hidden = true;
-    retakeButton.hidden = false;
-    downloadButton.hidden = false;
+        if (snapshot.empty) {
+            messagesList.innerHTML =
+                '<p class="empty-wall">Ainda não há mensagens aprovadas.</p>';
+            return;
+        }
 
-    cameraStatus.textContent = "Foto registrada com sucesso!";
+        snapshot.forEach((documentSnapshot) => {
 
-});
+            const data = documentSnapshot.data();
 
-// Tirar outra fotografia
-retakeButton.addEventListener("click", () => {
+            const messageCard = document.createElement("div");
+            messageCard.classList.add("message-card");
 
-    cameraVideo.hidden = false;
-    photoCanvas.hidden = true;
+            const author = document.createElement("strong");
+            author.textContent = data.nickname;
 
-    capturedPhoto = false;
+            const content = document.createElement("p");
+            content.textContent = data.message;
 
-    captureButton.hidden = false;
-    retakeButton.hidden = true;
-    downloadButton.hidden = true;
+            const status = document.createElement("small");
+            status.textContent = "Mensagem publicada";
 
-    cameraStatus.textContent = "Prepare sua próxima foto!";
+            messageCard.appendChild(author);
+            messageCard.appendChild(content);
+            messageCard.appendChild(status);
 
-});
+            messagesList.appendChild(messageCard);
 
-// Baixar fotografia
-downloadButton.addEventListener("click", () => {
+        });
 
-    if (!capturedPhoto) return;
-
-    const link = document.createElement("a");
-
-    link.download = "IFAM-Natal-2026.png";
-    link.href = photoCanvas.toDataURL("image/png");
-
-    link.click();
-
-});
-
-// Encerrar câmera
-function stopCamera() {
-
-    if (cameraStream) {
-
-        cameraStream.getTracks().forEach(track => track.stop());
-
-        cameraStream = null;
-
-    }
-
-    cameraVideo.srcObject = null;
+    }, (error) => {
+        console.error("Erro ao carregar mensagens:", error);
+    });
 
 }
 
-// Voltar para a carta
-photoBackButton.addEventListener("click", () => {
+    // ==========================================
+    // ENVIAR MENSAGEM PARA O FIRESTORE
+    // ==========================================
 
-    stopCamera();
+    messageForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
 
-    photoPanel.hidden = true;
-    letterPanel.hidden = false;
+        const nickname = nicknameInput.value.trim();
+        const message = messageText.value.trim();
 
-    cameraVideo.hidden = false;
-    photoCanvas.hidden = true;
+        if (!nickname || !message) {
+            alert("Preencha seu apelido e sua mensagem.");
+            return;
+        }
 
-    capturedPhoto = false;
+        try {
 
-    captureButton.hidden = false;
-    retakeButton.hidden = true;
-    downloadButton.hidden = true;
+                console.log("ESTADO DO ENVIO:", {
+                autenticado: !!auth.currentUser,
+                turma: currentYear
+            });
 
-    cameraStatus.textContent = "Aguardando acesso à câmera...";
-
+             console.log("SESSÃO ATUAL:", {
+    usuario: auth.currentUser?.email ?? "NULL",
+    currentYear: currentYear,
+    selectedYear: selectedYear
 });
+
+
+            if (!auth.currentUser || !currentYear) {
+    alert("Você precisa entrar na sua turma antes de enviar uma mensagem.");
+    return;
+}
+
+await addDoc(collection(db, "messages"), {
+    nickname: nickname,
+    message: message,
+    status: "pending",
+    turma: currentYear
+});
+
+            messageForm.reset();
+            characterCounter.textContent = "Até 300 caracteres.";
+
+            alert("Mensagem recebida! Ela será exibida após a aprovação.");
+
+        } catch (error) {
+            console.error("Erro ao enviar mensagem:", error);
+            alert("Não foi possível enviar sua mensagem. Tente novamente.");
+        }
+    });
+
 
 
 

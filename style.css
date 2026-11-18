@@ -925,3 +925,198 @@ h1 {
     font-size: 11px;
     font-style: italic;
 }
+
+
+
+
+[hidden] {
+    display: none !important;
+}
+
+
+
+
+
+/* =====================================
+   ACESSO À TURMA
+===================================== */
+
+#accessPanel {
+    width: min(100%, 440px);
+    padding: 35px 30px;
+    margin-top: 28px;
+
+    border: 1px solid rgba(231, 200, 121, 0.35);
+    border-radius: 20px;
+
+    background: linear-gradient(
+        145deg,
+        rgba(20, 53, 39, 0.96),
+        rgba(5, 15, 16, 0.97)
+    );
+
+    box-shadow:
+        0 15px 45px rgba(0, 0, 0, 0.4),
+        0 0 25px rgba(231, 200, 121, 0.06);
+
+    text-align: center;
+    animation: appear 0.5s ease forwards;
+}
+
+#accessPanel[hidden] {
+    display: none !important;
+}
+
+#accessPanel h2 {
+    color: var(--gold-light);
+    font-size: clamp(23px, 5vw, 30px);
+    font-weight: 300;
+    margin-bottom: 12px;
+}
+
+#accessPanel .section-description {
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+#accessForm {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: left;
+}
+
+#accessForm label {
+    color: var(--gold-light);
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+#accessCode {
+    width: 100%;
+    min-height: 48px;
+    padding: 0 15px;
+
+    border: 1px solid rgba(231, 200, 121, 0.35);
+    border-radius: 10px;
+
+    background: rgba(2, 10, 12, 0.8);
+    color: #ffffff;
+
+    font-size: 15px;
+    outline: none;
+
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+#accessCode:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 15px rgba(231, 200, 121, 0.15);
+}
+
+#accessCode::placeholder {
+    color: #81918a;
+}
+
+#accessError {
+    color: #ff9999;
+    font-size: 12px;
+    min-height: 16px;
+}
+
+#accessForm button,
+#accessBackButton {
+    min-height: 47px;
+    padding: 12px 18px;
+
+    border: 1px solid var(--gold);
+    border-radius: 10px;
+
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+#accessForm button {
+    background: linear-gradient(135deg, #d8b76c, #a9843e);
+    color: #101710;
+}
+
+#accessForm button:hover {
+    box-shadow: 0 0 20px rgba(231, 200, 121, 0.25);
+    transform: translateY(-2px);
+}
+
+#accessBackButton {
+    width: 100%;
+    margin-top: 12px;
+
+    background: transparent;
+    color: var(--gold-light);
+}
+
+#accessBackButton:hover {
+    background: rgba(231, 200, 121, 0.1);
+}
+
+/* =====================================
+   RESPONSIVIDADE — CELULAR
+===================================== */
+
+@media (max-width: 600px) {
+
+    #yearSelection {
+        justify-content: flex-start;
+        overflow-y: auto;
+        padding: 35px 18px;
+    }
+
+    #yearSelection h2 {
+        font-size: 25px;
+    }
+
+    .section-description {
+        font-size: 13px;
+        margin-bottom: 25px;
+    }
+
+    .year-options {
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .year-card {
+        width: 100%;
+        max-width: 340px;
+        min-height: 115px;
+        padding: 15px;
+    }
+
+    .year-card span {
+        font-size: 30px;
+        margin-bottom: 5px;
+    }
+
+    .year-card strong {
+        font-size: 17px;
+        margin-bottom: 5px;
+    }
+
+    #accessPanel {
+        width: 100%;
+        max-width: 340px;
+        padding: 25px 20px;
+        margin-top: 20px;
+    }
+
+}
+
+
+
+
+

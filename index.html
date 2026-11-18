@@ -8,67 +8,108 @@
 
     <title>IFAM Christmas Experience 2026</title>
 
-    <link rel="stylesheet" href="style.css">
+        <link rel="stylesheet" href="style.css">
 
-    <script type="importmap">
-    {
-        "imports": {
-            "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+        <script type="importmap">
+        {
+            "imports": {
+                "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+            }
         }
-    }
-    </script>
-</head>
+        </script>
+    </head>
 
-<body>
+    <body>
 
-    <main id="experience">
+        <main id="experience">
 
-        <!-- CENA 3D -->
-        <div id="scene"></div>
+            <!-- CENA 3D -->
+            <div id="scene"></div>
 
-        <!-- APRESENTAÇÃO -->
-        <div class="interface">
-            <p class="subtitle">IFAM • NATAL 2026</p>
-            <h1>Uma jornada de luz.</h1>
-            <p class="description">
-                Uma surpresa está sendo preparada...
-            </p>
-        </div>
-
-        <!-- ESCOLHA DA TURMA -->
-        <section id="yearSelection" hidden>
-
-            <p class="subtitle">IFAM • NATAL 2026</p>
-
-            <h2>Uma mensagem especial para você.</h2>
-
-            <p class="section-description">
-                Escolha sua turma e descubra sua mensagem de Natal.
-            </p>
-
-            <div class="year-options">
-
-                <button class="year-card" data-year="1">
-                    <span>01</span>
-                    <strong>1º ANO</strong>
-                    <small>O início de uma jornada</small>
-                </button>
-
-                <button class="year-card" data-year="2">
-                    <span>02</span>
-                    <strong>2º ANO</strong>
-                    <small>Uma história em construção</small>
-                </button>
-
-                <button class="year-card" data-year="3">
-                    <span>03</span>
-                    <strong>3º ANO</strong>
-                    <small>O começo de novos caminhos</small>
-                </button>
-
+            <!-- APRESENTAÇÃO -->
+            <div class="interface">
+                <p class="subtitle">IFAM • NATAL 2026</p>
+                <h1>Uma jornada de luz.</h1>
+                <p class="description">
+                    Uma surpresa está sendo preparada...
+                </p>
             </div>
 
-        </section>
+            <!-- ESCOLHA DA TURMA -->
+            <section id="yearSelection" hidden>
+
+                <p class="subtitle">IFAM • NATAL 2026</p>
+
+                <h2>Uma mensagem especial para você.</h2>
+
+                <p class="section-description">
+                    Escolha sua turma e descubra sua mensagem de Natal.
+                </p>
+
+                <div class="year-options">
+
+        <button type="button" class="year-card" data-year="1">
+            <span>01</span>
+            <strong>1º ANO</strong>
+            <small>O início de uma jornada</small>
+    </button>
+
+    <button type="button" class="year-card" data-year="2">
+        <span>02</span>
+        <strong>2º ANO</strong>
+        <small>Uma história em construção</small>
+    </button>
+
+    <button type="button" class="year-card" data-year="3">
+        <span>03</span>
+        <strong>3º ANO</strong>
+        <small>O começo de novos caminhos</small>
+    </button>
+
+</div>
+
+</section>
+
+         
+<!-- ACESSO À TURMA -->
+<section id="accessPanel" hidden>
+
+    <p class="subtitle">IFAM • NATAL 2026</p>
+
+    <h2 id="accessTitle">Acesso à sua turma</h2>
+
+    <p class="section-description">
+        Digite o código de acesso compartilhado da sua turma.
+    </p>
+
+    <form id="accessForm">
+
+        <label for="accessCode">Código de acesso</label>
+
+        <input
+            type="password"
+            id="accessCode"
+            placeholder="Digite o código da turma"
+            autocomplete="current-password"
+            required
+        >
+
+        <p id="accessError" role="alert"></p>
+
+        <button type="submit">
+            ENTRAR NA TURMA
+        </button>
+
+    </form>
+
+    <button id="accessBackButton" type="button">
+        VOLTAR ÀS TURMAS
+    </button>
+
+</section>
+
+
+
 
         <!-- CARTA -->
         <section id="letterPanel" hidden>
@@ -100,9 +141,7 @@
                     Deixar uma mensagem
                 </button>
 
-                <button id="photoButton" type="button">
-                    Tirar uma foto
-                </button>
+                
 
             </div>
 
@@ -145,31 +184,7 @@
 
 
 
-        <!-- EXPERIÊNCIA FOTOGRÁFICA -->
-<section id="photoPanel" hidden>
-
-    <div class="photo-container">
-
-        <h2>Foto de Natal</h2>
-        <p>Registre esse momento especial!</p>
-
-        <div class="camera-frame">
-            <video id="cameraVideo" autoplay playsinline></video>
-            <canvas id="photoCanvas" hidden></canvas>
-        </div>
-
-        <p id="cameraStatus">Aguardando acesso à câmera...</p>
-
-        <div class="photo-buttons">
-            <button id="captureButton">Tirar foto</button>
-            <button id="retakeButton" hidden>Tirar outra</button>
-            <button id="downloadButton" hidden>Baixar foto</button>
-            <button id="photoBackButton">Voltar</button>
-        </div>
-
-    </div>
-
-</section>
+        <!-- AQUI FICAVA O NEGÓCIO DA CÂMERA BB -->
 
         <!-- MURAL DE MENSAGENS -->
         <section id="messageWall" hidden>
