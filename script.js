@@ -1001,6 +1001,8 @@ if (
     yearSelection.hidden = false;
 }
 
+
+
     // Árvore sobe de baixo para cima
     const formation = Math.min(elapsed / 7, 1);
 
@@ -1141,7 +1143,6 @@ window.addEventListener("resize", () => {
     );
 });
 
-animate();
 
 
 
@@ -1150,7 +1151,7 @@ animate();
 // ==========================================
 
 const yearSelection = document.getElementById("yearSelection");
-
+const messageWall = document.getElementById("messageWall");
 
 const accessPanel = document.getElementById("accessPanel");
 const accessTitle = document.getElementById("accessTitle");
@@ -1165,65 +1166,178 @@ const letterPanel = document.getElementById("letterPanel");
 const letterTitle = document.getElementById("letterTitle");
 const letterMessage = document.getElementById("letterMessage");
 
-const backButton = document.getElementById("backButton");
+    const letterMusic = document.getElementById("letterMusic");
+    const mainMusicToggle = document.getElementById("mainMusicToggle");
+    const mainMusicPlayer = document.getElementById("mainMusicPlayer");
 
-const yearCards = document.querySelectorAll(".year-card");
+    if (mainMusicToggle && mainMusicPlayer) {
+        mainMusicToggle.addEventListener("click", () => {
 
-// ==========================================
-// MENSAGENS OFICIAIS
-// ==========================================
+            // Se o player estiver aberto, fecha a música
+            if (!mainMusicPlayer.hidden) {
+                mainMusicPlayer.innerHTML = "";
+                mainMusicPlayer.hidden = true;
+                mainMusicToggle.textContent = "▶ TOCAR MÚSICA DE NATAL";
+                return;
+            }
 
+            // Carrega a música do Spotify
+            mainMusicPlayer.innerHTML = `
+                <iframe
+                    src="https://open.spotify.com/embed/track/1Vvgia5C2jZZ6h1xQSZcZJ?utm_source=generator"
+                    width="100%"
+                    height="152"
+                    frameborder="0"
+                    allow="autoplay; encrypted-media; picture-in-picture; web-share"
+                    allowfullscreen>
+                </iframe>
+            `;
+
+            mainMusicPlayer.hidden = false;
+            mainMusicToggle.textContent = "✕ FECHAR MÚSICA";
+        });
+    }
+    const musicTitle = document.getElementById("musicTitle");
+    const musicPlayer = document.getElementById("musicPlayer");
+    const musicToggle = document.getElementById("musicToggle");
+
+    const backButton = document.getElementById("backButton");
+
+    const yearCards = document.querySelectorAll(".year-card");
+
+    // ==========================================
+    // MENSAGENS OFICIAIS
+    // ==========================================
+
+    
 const messages = {
+  1: [
+    {
+      title: "O começo de uma nova história",
+      text: "Todo começo traz consigo descobertas, expectativas e um pouco de ansiedade. O primeiro ano foi uma oportunidade de conhecer novas pessoas, explorar novos caminhos e descobrir tudo o que o IFAM tem a oferecer. Cada aula, amizade e experiência fez parte dessa caminhada. Que vocês guardem com carinho tudo o que viveram e continuem construindo histórias incríveis. Feliz Natal!"
+    },
+    {
+      title: "Novas amizades, grandes lembranças",
+      text: "Entre novas salas, rostos desconhecidos, trabalhos e momentos de descontração, muitas histórias começaram a ser construídas. Talvez algumas amizades tenham surgido sem que vocês percebessem, e talvez alguns dos melhores momentos tenham acontecido justamente nos dias mais simples. Que essa primeira etapa seja apenas o início de muitas conquistas. Boas festas!"
+    },
+    {
+      title: "Ainda há muito pela frente",
+      text: "O primeiro ano é apenas uma parte de uma jornada cheia de possibilidades. Ainda existem desafios para enfrentar, conhecimentos para descobrir e momentos especiais esperando por vocês. Aproveitem cada oportunidade, valorizem as pessoas que caminham ao lado de vocês e nunca deixem de acreditar no próprio potencial. O melhor ainda está por vir!"
+    }
+  ],
 
-    1: [
-        {
-            title: "O começo de uma grande jornada",
-            text: "O primeiro ano trouxe descobertas, desafios, novas amizades e muitas experiências. Cada passo dado até aqui faz parte de uma história que está apenas começando. Que o Natal renove suas esperanças e que o próximo ano traga ainda mais oportunidades. Feliz Natal!"
-        },
-        {
-            title: "Novos caminhos, novas histórias",
-            text: "Toda grande conquista começa com um primeiro passo. Vocês chegaram ao IFAM com sonhos e expectativas e, ao longo dessa caminhada, começaram a construir novas histórias. Que nunca faltem coragem, curiosidade e vontade de aprender. Boas festas!"
-        },
-        {
-            title: "Uma jornada que floresce",
-            text: "Entre aulas, trabalhos, amizades e desafios, vocês deram início a uma fase importante da vida. Que cada aprendizado seja uma semente para o futuro. Aproveitem este Natal e tenham orgulho de tudo que já conquistaram!"
-        }
-    ],
+  2: [
+    {
+      title: "Tudo o que construímos até aqui",
+      text: "O segundo ano chega trazendo histórias que antes nem imaginávamos viver. Já não somos os mesmos do início dessa caminhada: aprendemos, mudamos, enfrentamos dificuldades e construímos lembranças que fazem parte da nossa história. Cada desafio superado representa um passo a mais nessa jornada. Que vocês tenham orgulho de tudo o que conquistaram até aqui. Feliz Natal!"
+    },
+    {
+      title: "Entre desafios e conquistas",
+      text: "Nem todos os dias foram fáceis. Houve trabalhos, provas, responsabilidades e momentos em que tudo parecia acontecer ao mesmo tempo. Mas também houve risadas, amizades, descobertas e pequenas conquistas que fizeram tudo valer a pena. Cada experiência ajudou a construir quem vocês são hoje. Que nunca falte coragem para continuar e motivos para celebrar."
+    },
+    {
+      title: "A jornada continua",
+      text: "O caminho ainda não terminou, mas já existe muita coisa para recordar. As experiências vividas até aqui mostram o quanto vocês cresceram e o quanto ainda podem conquistar. Que o próximo ano seja repleto de oportunidades, novos aprendizados e momentos que mereçam ser lembrados. Continuem seguindo em frente, porque ainda há muita história para escrever!"
+    }
+  ],
 
-    2: [
-        {
-            title: "Uma história em construção",
-            text: "O segundo ano representa muito mais que a passagem do tempo. É a prova de que vocês continuam crescendo, aprendendo e enfrentando desafios. Que todas as experiências deste ano fortaleçam seus sonhos e preparem vocês para novas conquistas. Feliz Natal!"
-        },
-        {
-            title: "O caminho continua",
-            text: "Vocês já percorreram uma parte importante dessa jornada. Vieram novos conhecimentos, responsabilidades, amizades e desafios. Que este Natal seja um momento de descanso, gratidão e renovação para tudo aquilo que ainda está por vir."
-        },
-        {
-            title: "Cada conquista tem sua história",
-            text: "Nem todos os dias foram fáceis, mas cada experiência contribuiu para a pessoa e o profissional que vocês estão se tornando. Continuem acreditando no potencial de vocês. Que o próximo capítulo seja ainda mais especial!"
-        }
-    ],
-
-    3: [
-        {
-            title: "Uma etapa, muitas histórias",
-            text: "Chegar ao terceiro ano significa olhar para trás e perceber quantas histórias foram construídas. Foram aprendizados, amizades, desafios e momentos que ficarão guardados na memória. Que o futuro receba vocês com novas oportunidades e grandes conquistas. Feliz Natal!"
-        },
-        {
-            title: "O fim de um ciclo, novos horizontes",
-            text: "Uma jornada especial está chegando a uma etapa importante. O IFAM fez parte de uma história que continuará sendo escrita em muitos outros lugares. Levem consigo os conhecimentos, as amizades e as experiências construídas. O futuro espera por vocês!"
-        },
-        {
-            title: "Que o futuro seja extraordinário",
-            text: "Talvez daqui a alguns anos vocês se lembrem das salas de aula, dos professores, das brincadeiras e de todos os desafios que enfrentaram juntos. Que essas lembranças sejam sempre motivo de orgulho. Vocês ainda têm muitos caminhos para descobrir!"
-        }
-    ]
+  3: [
+    {
+      title: "Tudo o que vivemos",
+      text: "Ao longo dessa caminhada, foram muitos momentos que fizeram parte da nossa história: as conversas nos corredores, as brincadeiras durante as aulas, os trabalhos, as dificuldades e as amizades que surgiram pelo caminho. Talvez algumas dessas lembranças pareçam simples agora, mas, com o tempo, serão justamente elas que farão mais falta. Cada pessoa, cada experiência e cada detalhe ajudou a tornar essa trajetória única. Algumas fases terminam, mas as histórias que construímos continuam fazendo parte de nós."
+    },
+    {
+      title: "O último capítulo",
+      text: "É estranho pensar que uma rotina que parecia tão comum está chegando ao fim. As salas de aula, os professores, os colegas e até os dias mais cansativos logo farão parte das lembranças de uma etapa que não voltará da mesma maneira. Foram anos de aprendizado, mudanças, desafios e momentos inesquecíveis. Agora, novos caminhos começam a surgir, trazendo oportunidades e também incertezas. Este não é o fim das suas histórias. É apenas o encerramento de um capítulo."
+    },
+    {
+      title: "O mundo espera por vocês",
+      text: "Chegar até aqui significa muito mais do que concluir uma etapa escolar. Significa carregar experiências, conhecimentos, amizades e aprendizados que acompanharão vocês por muitos anos. O futuro pode parecer incerto, mas também está cheio de possibilidades. Que cada um tenha coragem para buscar seus sonhos, descobrir novos caminhos e aproveitar as oportunidades que surgirem. Vão em frente. Existem muitos horizontes esperando para serem descobertos."
+    }
+  ]
 };
+
+
 
 // ==========================================
 // ESCOLHER UMA MENSAGEM
 // ==========================================
+
+function openLetterMusic(year) {
+
+    delete musicPlayer.dataset.playlistId;
+    delete musicPlayer.dataset.videoId;
+
+    musicPlayer.innerHTML = "";
+    musicPlayer.hidden = true;
+
+    musicToggle.textContent = "▶ Ouvir trilha sonora";
+
+    if (year === 2) {
+
+        letterMusic.hidden = false;
+        musicTitle.textContent = "8 Hours — Kyle Dixon & Michael Stein";
+        musicPlayer.dataset.playlistId = "3CS3iP4vWl8RAhGiJYa1gE";
+
+   } else if (year === 3) {
+
+    letterMusic.hidden = false;
+    musicTitle.textContent = "The First I Love You — Kyle Dixon & Michael Stein";
+    musicPlayer.dataset.playlistId = "3OSDiFAYsdHPMWdnOxguTD";
+
+}
+    
+
+    else {
+
+        letterMusic.hidden = true;
+    }
+}
+
+
+musicToggle.addEventListener("click", () => {
+
+    // Se o player já estiver aberto, fecha e interrompe a música
+    if (!musicPlayer.hidden) {
+
+        musicPlayer.innerHTML = "";
+        musicPlayer.hidden = true;
+        musicToggle.textContent = "▶ Ouvir trilha sonora";
+
+        return;
+    }
+
+    const mediaId = musicPlayer.dataset.playlistId || musicPlayer.dataset.videoId;
+    const mediaType = musicPlayer.dataset.playlistId ? "playlist" : "track";    
+    
+
+if (!mediaId) return;
+
+    
+
+    // Carrega a música somente após o clique
+    musicPlayer.innerHTML = `
+        <iframe
+            width="100%"
+            height="152"
+            src="https://open.spotify.com/embed/${mediaType}/${mediaId}?utm_source=generator"
+            title="Trilha sonora"
+            frameborder="0"
+            allow="autoplay; encrypted-media; picture-in-picture; web-share"
+            allowfullscreen>
+        </iframe>
+    `;
+
+    musicPlayer.hidden = false;
+    musicToggle.textContent = "✕ Fechar player";
+
+});
+
+
+
+
+
+
 
 function openLetter(year) {
 
@@ -1234,7 +1348,6 @@ function openLetter(year) {
     ];
 
     letterTitle.textContent = selectedMessage.title;
-
     letterMessage.textContent = selectedMessage.text;
 
     yearSelection.hidden = true;
@@ -1249,8 +1362,11 @@ function openLetter(year) {
 yearCards.forEach(card => {
     card.addEventListener("click", () => {
         console.log("CLIQUE NA TURMA DETECTADO");
+             
 
         selectedYear = Number(card.dataset.year);
+
+        openLetterMusic(selectedYear);
 
         yearSelection.hidden = true;
         accessPanel.hidden = false;
@@ -1290,6 +1406,8 @@ accessForm.addEventListener("submit", async (event) => {
 
         accessPanel.hidden = true;
 
+             
+
         // Carrega somente as mensagens da turma autenticada.
         startMessagesListener(currentYear);
 
@@ -1317,8 +1435,14 @@ accessBackButton.addEventListener("click", () => {
 
     accessPanel.removeAttribute("style");
 
+    musicPlayer.innerHTML = "";
+    musicPlayer.hidden = true;
+    letterMusic.hidden = true;
+
     accessPanel.hidden = true;
     yearSelection.hidden = false;
+
+    
 
     accessCode.value = "";
     accessError.textContent = "";
@@ -1334,7 +1458,11 @@ accessBackButton.addEventListener("click", () => {
 
 backButton.addEventListener("click", async () => {
 
-    try {
+    try {  
+
+        musicPlayer.innerHTML = "";
+        letterMusic.hidden = true;
+
         await signOut(auth);
 
         currentYear = null;
@@ -1360,8 +1488,6 @@ backButton.addEventListener("click", async () => {
 // IFAM CHRISTMAS — NAVEGAÇÃO DO MURAL
 // ==========================================
 
-const messageWall = document.getElementById("messageWall");
-
 const wallButton = document.getElementById("wallButton");
 
 const wallBackButton = document.getElementById("wallBackButton");
@@ -1370,7 +1496,7 @@ const messageText = document.getElementById("messageText");
 
 // ABRIR MURAL
 wallButton.addEventListener("click", () => {
-
+    
     letterPanel.hidden = true;
     messageWall.hidden = false;
 
@@ -1381,6 +1507,8 @@ wallBackButton.addEventListener("click", () => {
 
     messageWall.hidden = true;
     letterPanel.hidden = false;
+
+    
 
 });
 
@@ -1535,18 +1663,31 @@ const creditsModal = document.getElementById("creditsModal");
 const closeCredits = document.getElementById("closeCredits");
 
 // Abrir créditos
-creditsButton.addEventListener("click", () => {
-    creditsModal.hidden = false;
-});
+if (creditsButton && creditsModal) {
+    creditsButton.addEventListener("click", () => {
+        creditsModal.hidden = false;
+    });
 
-// Fechar pelo botão X
-closeCredits.addEventListener("click", () => {
-    creditsModal.hidden = true;
-});
-
-// Fechar clicando fora da janela
-creditsModal.addEventListener("click", (event) => {
-    if (event.target === creditsModal) {
-        creditsModal.hidden = true;
+    // Fechar pelo botão X
+    if (closeCredits) {
+        closeCredits.addEventListener("click", () => {
+            creditsModal.hidden = true;
+        });
     }
-});
+
+    // Fechar clicando fora da janela
+    creditsModal.addEventListener("click", (event) => {
+        if (event.target === creditsModal) {
+            creditsModal.hidden = true;
+        }
+    });
+}
+
+
+
+
+
+
+
+
+animate();

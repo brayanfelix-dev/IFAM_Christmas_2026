@@ -257,6 +257,10 @@ h1 {
     width: 100%;
     max-width: 490px;
 
+        max-height: 85vh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
     padding: 45px 35px;
 
     text-align: center;
@@ -1120,3 +1124,186 @@ h1 {
 
 
 
+
+
+
+/* ==========================================
+   PLAYER DE MÚSICA DAS CARTAS
+========================================== */
+
+.letter-music {
+    width: 100%;
+    max-width: 520px;
+    margin: 30px auto 10px;
+    padding: 20px;
+    background: rgba(10, 20, 35, 0.75);
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    border-radius: 14px;
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.08);
+    box-sizing: border-box;
+}
+
+.letter-music[hidden] {
+    display: none;
+}
+
+.music-label {
+    margin: 0 0 8px;
+    color: #d4af37;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-align: center;
+}
+
+#musicTitle {
+    margin: 0 0 16px;
+    color: #f5f0dc;
+    font-size: 16px;
+    font-weight: 500;
+    text-align: center;
+}
+
+#musicPlayer {
+    width: 100%;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+#musicPlayer iframe {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    border: none;
+    border-radius: 10px;
+}
+
+
+/* BOTÃO DE TRILHA SONORA */
+
+#musicToggle {
+    display: block;
+    margin: 15px auto;
+    padding: 11px 22px;
+    border: 1px solid #d4af37;
+    border-radius: 30px;
+    background: rgba(212, 175, 55, 0.12);
+    color: #f5d778;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+#musicToggle:hover {
+    background: rgba(212, 175, 55, 0.25);
+    transform: scale(1.04);
+}
+
+/* PLAYER COMPACTO */
+
+#musicPlayer {
+    width: 100%;
+    max-width: 400px;
+    margin: 15px auto;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+#musicPlayer[hidden] {
+    display: none;
+}
+
+#musicPlayer iframe {
+    display: block;
+    width: 100%;
+    height: 200px;
+    border: none;
+    border-radius: 10px;
+}
+
+
+#accessPanel {
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+    box-sizing: border-box;
+    overscroll-behavior: contain;
+}
+
+
+
+
+
+
+/* MÚSICA PRINCIPAL DE NATAL */
+.main-christmas-music {
+    margin: 28px auto;
+    padding: 20px;
+    max-width: 420px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    border-radius: 16px;
+}
+
+.main-christmas-music .music-label {
+    color: #d4af37;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 14px;
+}
+
+#mainMusicToggle {
+    width: 100%;
+    padding: 14px 18px;
+    border: 1px solid #d4af37;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #183b2b, #0b241a);
+    color: #f5d982;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+#mainMusicToggle:hover {
+    background: linear-gradient(135deg, #24563e, #123526);
+    transform: translateY(-2px);
+}
+
+#mainMusicPlayer {
+    margin-top: 16px;
+}
+
+#mainMusicPlayer[hidden] {
+    display: none;
+}
+
+#mainMusicPlayer iframe {
+    width: 100%;
+    border-radius: 12px;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* CORREÇÃO SOBREPOSIÇÃO — ACESSO MOBILE */
+@media (max-width: 600px) {
+    body:has(#accessPanel:not([hidden])) .interface {
+        display: none !important;
+    }
+}
