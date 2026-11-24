@@ -1263,6 +1263,7 @@ const messages = {
 // ESCOLHER UMA MENSAGEM
 // ==========================================
 
+
 function openLetterMusic(year) {
 
     delete musicPlayer.dataset.playlistId;
@@ -1273,26 +1274,30 @@ function openLetterMusic(year) {
 
     musicToggle.textContent = "▶ Ouvir trilha sonora";
 
-    if (year === 2) {
+    if (year === 1) {
 
         letterMusic.hidden = false;
-        musicTitle.textContent = "8 Hours — Kyle Dixon & Michael Stein";
-        musicPlayer.dataset.playlistId = "3CS3iP4vWl8RAhGiJYa1gE";
+        musicTitle.textContent = "Trilha sonora — 1º ano";
+        musicPlayer.dataset.playlistId = "6yYK4utF71qnE0WyRY1P3J";
 
-   } else if (year === 3) {
+    } else if (year === 2) {
 
-    letterMusic.hidden = false;
-    musicTitle.textContent = "The First I Love You — Kyle Dixon & Michael Stein";
-    musicPlayer.dataset.playlistId = "3OSDiFAYsdHPMWdnOxguTD";
+        letterMusic.hidden = false;
+        musicTitle.textContent = "Trilha sonora — 2º ano";
+        musicPlayer.dataset.playlistId = "3QH5RRkLFhDrlNA5xfG6pb";
 
-}
-    
+    } else if (year === 3) {
 
-    else {
+        letterMusic.hidden = false;
+        musicTitle.textContent = "The First I Love You — Kyle Dixon & Michael Stein";
+        musicPlayer.dataset.playlistId = "3OSDiFAYsdHPMWdnOxguTD";
+
+    } else {
 
         letterMusic.hidden = true;
     }
 }
+
 
 
 musicToggle.addEventListener("click", () => {
