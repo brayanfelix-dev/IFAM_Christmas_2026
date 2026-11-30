@@ -555,189 +555,6 @@ createGift(1.05, -0.25, "#b52f48", 0.48);
 
 
 
-// =====================================
-// PINGUIM NATALINO 3D
-// =====================================
-
-const penguin = new THREE.Group();
-
-const blackMaterial = new THREE.MeshStandardMaterial({
-    color: "#171c24",
-    roughness: 0.8
-});
-
-const whiteMaterial = new THREE.MeshStandardMaterial({
-    color: "#f7f5ed",
-    roughness: 0.8
-});
-
-const redMaterial = new THREE.MeshStandardMaterial({
-    color: "#d83240",
-    roughness: 0.5
-});
-
-const greenMaterial = new THREE.MeshStandardMaterial({
-    color: "#247849",
-    roughness: 0.5
-});
-
-const orangeMaterial = new THREE.MeshStandardMaterial({
-    color: "#f49b32",
-    roughness: 0.5
-});
-
-// Corpo
-const penguinBody = new THREE.Mesh(
-    new THREE.SphereGeometry(0.48, 32, 32),
-    blackMaterial
-);
-
-penguinBody.scale.set(0.85, 1.15, 0.75);
-penguinBody.position.y = 0.55;
-penguin.add(penguinBody);
-
-// Barriga branca
-const penguinBelly = new THREE.Mesh(
-    new THREE.SphereGeometry(0.38, 32, 32),
-    whiteMaterial
-);
-
-penguinBelly.scale.set(0.85, 1.05, 0.35);
-penguinBelly.position.set(0, 0.53, 0.27);
-penguin.add(penguinBelly);
-
-// Cabeça
-const penguinHead = new THREE.Mesh(
-    new THREE.SphereGeometry(0.35, 32, 32),
-    blackMaterial
-);
-
-penguinHead.position.set(0, 1.13, 0.03);
-penguin.add(penguinHead);
-
-// Olhos
-for (const side of [-1, 1]) {
-
-    const eye = new THREE.Mesh(
-        new THREE.SphereGeometry(0.075, 20, 20),
-        whiteMaterial
-    );
-
-    eye.position.set(side * 0.13, 1.17, 0.33);
-    penguin.add(eye);
-
-    const pupil = new THREE.Mesh(
-        new THREE.SphereGeometry(0.035, 16, 16),
-        blackMaterial
-    );
-
-    pupil.position.set(side * 0.13, 1.17, 0.39);
-    penguin.add(pupil);
-}
-
-// Bico
-const beak = new THREE.Mesh(
-    new THREE.ConeGeometry(0.105, 0.18, 5),
-    orangeMaterial
-);
-
-beak.rotation.x = Math.PI / 2;
-beak.position.set(0, 0.98, 0.43);
-penguin.add(beak);
-
-// Asas
-for (const side of [-1, 1]) {
-
-    const wing = new THREE.Mesh(
-        new THREE.SphereGeometry(0.2, 20, 20),
-        blackMaterial
-    );
-
-    wing.scale.set(0.65, 1.5, 0.65);
-    wing.position.set(side * 0.39, 0.55, 0);
-    wing.rotation.z = side * -0.25;
-
-    penguin.add(wing);
-}
-
-// Pés
-for (const side of [-1, 1]) {
-
-    const foot = new THREE.Mesh(
-        new THREE.SphereGeometry(0.15, 20, 20),
-        orangeMaterial
-    );
-
-    foot.scale.set(1.2, 0.35, 1.5);
-    foot.position.set(side * 0.17, 0.07, 0.13);
-
-    penguin.add(foot);
-}
-
-// Cachecol
-const scarf = new THREE.Mesh(
-    new THREE.TorusGeometry(0.29, 0.075, 12, 40),
-    redMaterial
-);
-
-scarf.rotation.x = Math.PI / 2;
-scarf.position.y = 0.85;
-penguin.add(scarf);
-
-// Parte pendurada do cachecol
-const scarfTail = new THREE.Mesh(
-    new THREE.BoxGeometry(0.13, 0.35, 0.09),
-    redMaterial
-);
-
-scarfTail.position.set(0.17, 0.65, 0.31);
-scarfTail.rotation.z = -0.2;
-penguin.add(scarfTail);
-
-// Gorro verde
-const santaHat = new THREE.Mesh(
-    new THREE.ConeGeometry(0.25, 0.48, 32),
-    greenMaterial
-);
-
-santaHat.position.set(0, 1.48, 0);
-santaHat.rotation.z = -0.15;
-penguin.add(santaHat);
-
-// Borda branca do gorro
-const hatRim = new THREE.Mesh(
-    new THREE.TorusGeometry(0.23, 0.055, 12, 32),
-    whiteMaterial
-);
-
-hatRim.rotation.x = Math.PI / 2;
-hatRim.position.y = 1.27;
-penguin.add(hatRim);
-
-// Pompom
-const pompom = new THREE.Mesh(
-    new THREE.SphereGeometry(0.085, 20, 20),
-    whiteMaterial
-);
-
-pompom.position.set(-0.07, 1.72, 0);
-penguin.add(pompom);
-
-// Posicionamento na neve
-penguin.position.set(1.48, 0, 1.18);
-
-scene.add(penguin);
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -908,28 +725,7 @@ function animate() {
 
 
 
-    // Animação suave do pinguim
-if (elapsed > 3) {
-
-    const penguinEntrance = THREE.MathUtils.smoothstep(
-        elapsed,
-        3,
-        5
-    );
-
-    penguin.position.y =
-        penguinEntrance * 0.04 +
-        Math.sin(elapsed * 2) * 0.035;
-
-    penguin.rotation.y =
-        Math.sin(elapsed * 1.2) * 0.12;
-
-    penguin.rotation.z =
-        Math.sin(elapsed * 1.8) * 0.035;
-
-    penguin.scale.setScalar(penguinEntrance);
-}
-
+   
 
 // =====================================
 // FORMAÇÃO DA ILHA DE NEVE
@@ -1116,10 +912,12 @@ ornaments.forEach((ball, index) => {
 
     fallingSnowGeometry.attributes.position.needsUpdate = true;
 
-    // Fundo com movimento sutil
-    backgroundStars.rotation.y = elapsed * 0.003;
+   // Fundo com movimento sutil
+backgroundStars.rotation.y = elapsed * 0.003;
 
-    renderer.render(scene, camera);
+
+
+renderer.render(scene, camera);
 }
 
 // =====================================
